@@ -491,7 +491,7 @@ def route_to_gdf(N: nx.Graph | nx.DiGraph, route: list) -> gpd.GeoDataFrame:
             'geometry': line,
             'length': 0,
             'time': 0
-        }])
+        }], crs=N.graph['crs'])
     else:
         edges = list(zip(route, route[1:]))
         result = []
